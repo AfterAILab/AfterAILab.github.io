@@ -3,7 +3,9 @@
 //   1. expectations on its HTML, run in a bare V8 context (no console, no Node APIs), and
 //   2. expectations on what it gives Kakiaji for posting a text (inspect, rewriteImages), and
 //   3. on macOS, that JavaScriptCore (what Kakiaji uses) renders every case byte for byte as V8 does,
-//      since the site renders with Node and the preview must match it, and inspects and rewrites alike.
+//      since the site renders with Node and the preview must match it, and inspects and rewrites alike, and
+//   4. that the preview-only bundle (kakiaji-markdown.js, the App Store builds') renders exactly as the posting
+//      bundle does and holds nothing of posting.
 // Usage: pnpm test:renderer
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -257,6 +259,44 @@ if (existsSync(jsc)) {
   }
 } else {
   console.log('JavaScriptCore not found (not macOS): skipped the V8 / JavaScriptCore comparison');
+}
+
+// The preview-only bundle: `KakiajiMarkdown.render` alone, the same HTML as `BlogMarkdown.render`, nothing of posting.
+{
+  const previewBundle = readFileSync(join(work, 'kakiaji-markdown.js'), 'utf8');
+  const preview = vm.createContext({});
+  vm.runInContext(previewBundle, preview);
+  let previewFailed = 0;
+  const keys = Object.keys(preview.KakiajiMarkdown ?? {});
+  if (!same(keys, ['render']) || 'BlogMarkdown' in preview) {
+    previewFailed++;
+    console.error(`✗ the preview bundle defines KakiajiMarkdown.render alone (found ${JSON.stringify(keys)})`);
+  }
+  for (const word of ['BlogMarkdown', 'rewriteImages', 'rewritePostImages', 'inspectPost', 'siteID']) {
+    if (previewBundle.includes(word)) {
+      previewFailed++;
+      console.error(`✗ the preview bundle mentions ${word}`);
+    }
+  }
+  const sample = readFileSync(join(root, 'scripts/blog-renderer-sample.md'), 'utf8');
+  const inputs = [...cases.map(([, markdown, , base]) => [markdown, base ?? '']), [sample, 'file:///docs/']];
+  inputs.forEach(([markdown, base], i) => {
+    if (preview.KakiajiMarkdown.render(markdown, base) !== render(markdown, base)) {
+      previewFailed++;
+      console.error(`✗ the preview bundle renders input ${i} differently from the posting bundle`);
+    }
+  });
+  if (existsSync(jsc)) {
+    const script = join(work, 'preview.js');
+    writeFileSync(script, `print(KakiajiMarkdown.render(${JSON.stringify(sample)}, 'file:///docs/'));`);
+    const fromJsc = execFileSync(jsc, [join(work, 'kakiaji-markdown.js'), script], { encoding: 'utf8' }).replace(/\n$/, '');
+    if (fromJsc !== render(sample, 'file:///docs/')) {
+      previewFailed++;
+      console.error('✗ the preview bundle renders the sample differently in JavaScriptCore');
+    }
+  }
+  console.log(previewFailed ? `${previewFailed} preview-bundle expectations failed` : 'the preview bundle renders as the posting bundle and holds nothing of posting');
+  failed += previewFailed;
 }
 
 process.exit(failed ? 1 : 0);

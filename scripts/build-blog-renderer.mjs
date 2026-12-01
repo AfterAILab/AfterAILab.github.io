@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // Builds what Kakiaji needs to show a document exactly as a blog post on afterai.dev, and to post it there:
 //
-//   blog-markdown.js  the site's Markdown renderer (src/lib/blog-markdown/), one script for JavaScriptCore;
-//                     it defines globalThis.BlogMarkdown: render(markdown, imageBase) for the preview, and
-//                     inspect(markdown) / rewriteImages(markdown, paths) for posting (src/lib/blog-markdown/publish.ts)
+//   kakiaji-markdown.js  the site's Markdown renderer (src/lib/blog-markdown/), one script for JavaScriptCore, for
+//                     the preview alone: it defines globalThis.KakiajiMarkdown with render(markdown, imageBase) and
+//                     nothing else (kakiaji-preview.ts). The App Store builds of Kakiaji carry only this one.
+//   blog-markdown.js  the same renderer with posting, for Kakiaji's personal builds: globalThis.BlogMarkdown with
+//                     render, inspect(markdown) / rewriteImages(markdown, paths) (src/lib/blog-markdown/publish.ts)
+//                     and siteID(fileName) (kakiaji.ts)
 //   blog.css          the site's stylesheet (global.css + article.css) with Inter embedded,
 //                     since the preview runs offline and the site loads Inter from Google Fonts
 //   blog-rules.json   what a blog image must be to publish (src/lib/blog-rules.json); Kakiaji checks the
@@ -20,9 +23,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(process.argv[2] ?? join(root, 'dist-renderer'));
 await mkdir(out, { recursive: true });
 
-await build({
-  entryPoints: [join(root, 'src/lib/blog-markdown/kakiaji.ts')],
-  outfile: join(out, 'blog-markdown.js'),
+const bundles = [
+  ['kakiaji-preview.ts', 'kakiaji-markdown.js'],
+  ['kakiaji.ts', 'blog-markdown.js'],
+];
+for (const [entry, file] of bundles) await build({
+  entryPoints: [join(root, 'src/lib/blog-markdown', entry)],
+  outfile: join(out, file),
   bundle: true,
   format: 'iife',
   platform: 'neutral',
@@ -56,4 +63,4 @@ await writeFile(join(out, 'blog.css'), css);
 
 await copyFile(join(root, 'src/lib/blog-rules.json'), join(out, 'blog-rules.json'));
 
-console.log(`wrote ${['blog-markdown.js', 'blog.css', 'blog-rules.json'].map((f) => join(out, f)).join(', ')}`);
+console.log(`wrote ${[...bundles.map(([, file]) => file), 'blog.css', 'blog-rules.json'].map((f) => join(out, f)).join(', ')}`);
