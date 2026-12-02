@@ -27,10 +27,10 @@ h1 { font-size: clamp(2.7rem, 7.5vw, 6rem); }
 h2 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
 :lang(ja) :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
 :lang(ja) h1 { font-size: clamp(1.75rem, 8.5vw, 4.5rem); }
-:lang(ja) h2 > span { display: inline-block; }
+:lang(ja) :is(h1, h2, .hero p) > span { display: inline-block; }
 p { margin: 0 0 1rem; }
 .hero p { max-width: 40ch; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); }
-:lang(ja) .hero p { max-width: 26em; }
+:lang(ja) .hero p { max-width: 32em; }
 .compatibility { display: block; margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 .app-link { display: inline-block; margin-top: .45rem; padding: .7rem 1.15rem; border-radius: .3rem; background: var(--ink); color: white; text-decoration: none; font-weight: 600; }
 .app-link:hover { background: var(--accent); }
@@ -40,7 +40,7 @@ figure { margin: 0; }
 .showcase .mac { border-radius: .45rem; margin-bottom: 3%; }
 .showcase .phone { border-radius: clamp(.45rem, 2.3vw, 1.5rem); }
 .features { padding-bottom: 4rem; }
-.features dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; margin: 2rem 0 0; }
+.features dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; margin: 2rem 0 0; }
 .features dl > div { padding: 1rem 0; border-top: 1px solid var(--rule); }
 dt { font-weight: 650; }
 dd { margin: .25rem 0 0; color: var(--muted); }
