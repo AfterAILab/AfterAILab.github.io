@@ -23,7 +23,7 @@ pnpm test:blog-text    # Blog 記事の本文から取るタイトルと説明�
 | `src/pages/apps.astro` + `src/data/apps.ts` | アプリ一覧。アプリの説明文・URL・アイコンは `apps.ts` を編集 |
 | `src/pages/vpp.astro` | AfterAI VPP の紹介と実機 PoC 結果(`#poc`)。プレイヤーは `public/vpp-demo/` |
 | `src/pages/blog/` + `src/content/blog/` + `src/lib/blog.ts` | Blog(トップメニュー)。記事を新しい順に並べた一覧と、記事ページ(← → で前後の記事へ)、RSS(`/blog/rss.xml`、本文全文入り)。タイトルと説明文は `src/lib/blog-text.ts`、本文の HTML・画像・OG 画像は `src/lib/blog-post.ts` |
-| `src/lib/blog-markdown/` + `src/styles/article.css` | Blog 記事の Markdown → HTML 変換と本文のスタイル。執筆アプリ Kakiaji のプレビューも同じものを使う(下の「Kakiaji との共有」) |
+| `src/lib/blog-markdown/` + `src/styles/article.css` | Blog 記事の Markdown → HTML 変換と本文のスタイル。執筆アプリ Kakiaji のプレビューも同じ変換を使う(見た目は Kakiaji のエディタのもの。下の「Kakiaji との共有」) |
 | `src/pages/weekly/` + `src/content/weekly/` | AfterAI Weekly のアーカイブ |
 | `src/pages/about.astro` / `src/pages/works/` | 会社概要、これまでの活動(Flaps、Maker Faire、遊戯王ライフカウンター) |
 | `src/layouts/Base.astro` / `src/styles/global.css` | 共通レイアウト、ライト/ダークのデザイントークン |
@@ -62,10 +62,10 @@ Kakiaji から投稿した記事は、GitHub の API で `main` に直接コミ�
 
 ### Kakiaji との共有
 
-執筆アプリ Kakiaji(`../kakiaji`)のプレビューは、このサイトの変換処理(`src/lib/blog-markdown/`)とスタイル(`src/styles/global.css` + `article.css`)をそのまま JavaScriptCore で動かし、公開ページと同じ見た目にしている。Blog への投稿でも、同じパーサーで画像の参照を一覧にして書き換え(`src/lib/blog-markdown/publish.ts`)、画像の規則(`src/lib/blog-rules.json`)で検査する。これらを変えたら:
+執筆アプリ Kakiaji(`../kakiaji`)のプレビューは、このサイトの変換処理(`src/lib/blog-markdown/`)をそのまま JavaScriptCore で動かし、Markdown を公開ページと同じに解釈する。見た目は Kakiaji のエディタのもので、サイトのスタイルは使わない(2026-12-04 から。それまでは Kakiaji の自分用のビルドが `global.css` + `article.css` で公開ページと同じ見た目にしていた)。Blog への投稿でも、同じパーサーで画像の参照を一覧にして書き換え(`src/lib/blog-markdown/publish.ts`)、画像の規則(`src/lib/blog-rules.json`)で検査する。これらを変えたら:
 
 1. `pnpm test:renderer` で、期待どおりの出力になること、JavaScriptCore と V8(Node)で出力が一致することを確かめる。
-2. Kakiaji のリポジトリで `make sync-renderer` を実行し(`pnpm build:renderer` が `Resources/Renderer/` に JS・CSS・規則の JSON を書き出す)、Kakiaji 側でコミットする。
+2. Kakiaji のリポジトリで `make sync-renderer` を実行し(`pnpm build:renderer` が `Resources/Renderer/` に JS と規則の JSON を書き出す)、Kakiaji 側でコミットする。
 3. 画像の規則(`blog-rules.json`)や検査(`blog-images.ts`)を変えたら、同期のあとで Kakiaji をビルドし直して見本を作り直し(`../kakiaji/.build/debug/Kakiaji --blog-samples scripts/fixtures/kakiaji-images`)、`pnpm test:blog-images` を通す(幅の規則を変えたら、テストの期待する大きさも直す)。
 
 変換処理は Node 専用・DOM 専用の API を使わないこと(JavaScriptCore で動かなくなる)。

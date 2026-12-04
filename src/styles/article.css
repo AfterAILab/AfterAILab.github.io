@@ -1,7 +1,6 @@
 /*
  * A blog post's body: <article class="post"> … <div class="prose post-body">rendered Markdown</div>.
- * Shared with Kakiaji's preview (scripts/build-blog-renderer.mjs bundles it after global.css), so keep
- * everything the body's look depends on here, not in the page's scoped <style>.
+ * Keep everything the body's look depends on here, not in the page's scoped <style>.
  */
 .post {
   max-width: 700px;
