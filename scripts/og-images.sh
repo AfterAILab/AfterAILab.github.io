@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# /apps/ /vpp/ /about/ の OG 画像(1200×630 PNG)を既存素材から合成して public/img/og/ に書き出す。
+# /apps/ /vpp/ /about/ と Blog(一覧と、画像の無い記事)の OG 画像(1200×630 PNG)を既存素材から合成して public/img/og/ に書き出す。
 #
 #   scripts/og-images.sh
 #
@@ -14,7 +14,7 @@ W=1200; H=630
 BG='#EDF7FC'; TEXT='#001932'; PRIMARY='#006AD7'; MUTED='#34698C'; SURFACE2='#D9F1FD'
 # ファイル名は NFD で保存されているので glob で拾う
 BOLD=$(ls /System/Library/Fonts/*W7.ttc 2>/dev/null | head -1 || true)
-REGULAR=$(ls /System/Library/Fonts/*"ゴシック W4.ttc" 2>/dev/null | head -1 || true)
+REGULAR=$(ls /System/Library/Fonts/*角*W4.ttc 2>/dev/null | head -1 || true)  # 角ゴシック(丸ゴではなく)。かなは NFD なので漢字で拾う
 [[ -f "$BOLD" && -f "$REGULAR" ]] || { echo "ヒラギノ角ゴシック W4/W7 が見つかりません" >&2; exit 1; }
 mkdir -p "$OUT"
 
@@ -66,4 +66,12 @@ magick -size ${W}x${H} "xc:$BG" \
   -font "$BOLD" -pointsize 24 -fill "$PRIMARY" -gravity SouthEast -annotate +56+40 'afterai.dev' \
   -alpha off -depth 8 "$OUT/about.png"
 
-for f in apps vpp about; do printf '%-6s %s %sKB\n' "$f" "$(magick identify -format '%wx%h' "$OUT/$f.png")" "$(du -k "$OUT/$f.png" | cut -f1)"; done
+# ---- /blog/: 代表写真と「AfterAI Blog」(画像の無い記事もこれを使う) -------------------
+magick -size ${W}x${H} "xc:$BG" \
+  "$tmp/photo.png" -geometry +120+165 -composite \
+  -font "$BOLD" -pointsize 72 -fill "$TEXT" -gravity NorthWest -annotate +490+226 'AfterAI Blog' \
+  -font "$REGULAR" -pointsize 30 -fill "$MUTED" -annotate +494+336 'AfterAI の記事' \
+  -font "$BOLD" -pointsize 24 -fill "$PRIMARY" -gravity SouthEast -annotate +56+40 'afterai.dev' \
+  -alpha off -depth 8 "$OUT/blog.png"
+
+for f in apps vpp about blog; do printf '%-6s %s %sKB\n' "$f" "$(magick identify -format '%wx%h' "$OUT/$f.png")" "$(du -k "$OUT/$f.png" | cut -f1)"; done

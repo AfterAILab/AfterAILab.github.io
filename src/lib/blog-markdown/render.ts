@@ -1,5 +1,5 @@
 /**
- * Markdown → HTML for blog posts. The one renderer both the site (src/pages/blog/[id].astro) and Kakiaji's
+ * Markdown → HTML for blog posts. The one renderer both the site (src/lib/blog-post.ts) and Kakiaji's
  * preview use, so a post looks in the editor as it will on the web. It must stay free of Node and DOM APIs:
  * Kakiaji runs it in JavaScriptCore (see scripts/build-blog-renderer.mjs).
  *

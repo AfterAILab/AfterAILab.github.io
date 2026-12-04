@@ -1,10 +1,8 @@
 ---
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
+import RssLink from '../../components/RssLink.astro';
 import { getBlogPosts, type BlogPost } from '../../lib/blog';
-import { BLOG_IMAGE_WIDTHS } from '../../lib/blog-images';
-import { imageSources, renderBlogMarkdown, type ResolvedImage } from '../../lib/blog-markdown/render';
+import { postOgImage, renderPost } from '../../lib/blog-post';
 import { formatIssueDate } from '../../lib/weekly';
 import '../../styles/article.css';
 
@@ -24,53 +22,16 @@ interface Props {
 }
 const { post, older, newer } = Astro.props;
 
-// Images next to the posts, keyed by path from the project root ("/src/content/blog/…").
-const blogImages = import.meta.glob<ImageMetadata>('/src/content/blog/**/*.{jpg,jpeg,png,webp,gif,avif}', {
-  eager: true,
-  import: 'default',
-});
-
-function safeDecode(src: string): string {
-  try {
-    return decodeURI(src);
-  } catch {
-    return src;
-  }
-}
-
-/** Optimizes each image the post refers to by a relative path, at several widths. A missing image fails the build. */
-async function resolveImages(entryFile: string, markdown: string): Promise<Map<string, ResolvedImage>> {
-  const dir = entryFile.replace(/^\.?\/?/, '/').replace(/\/[^/]*$/, '');
-  const resolved = new Map<string, ResolvedImage>();
-  for (const src of imageSources(markdown)) {
-    if (!src || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(src)) continue;
-    const parts: string[] = dir.split('/');
-    for (const part of safeDecode(src).split('/')) {
-      if (part === '..') parts.pop();
-      else if (part && part !== '.') parts.push(part);
-    }
-    const image = blogImages[parts.join('/')];
-    if (!image) throw new Error(`Blog post ${entryFile}: image not found: ${src}`);
-    // WebP at 400 / 800 / 1600px (no wider than the file itself); the browser picks by the column's width.
-    const widths = [...new Set(BLOG_IMAGE_WIDTHS.map((w) => Math.min(w, image.width)))];
-    const optimized = await getImage({ src: image, format: 'webp', width: Math.max(...widths), widths });
-    resolved.set(src, {
-      src: optimized.src,
-      width: Number(optimized.attributes.width ?? image.width),
-      height: Number(optimized.attributes.height ?? image.height),
-      srcset: optimized.srcSet.attribute,
-      // The body is 700px wide at most, with 20px gutters on narrow screens.
-      sizes: '(max-width: 740px) calc(100vw - 40px), 700px',
-    });
-  }
-  return resolved;
-}
-
-const markdown = post.entry.body ?? '';
-const images = await resolveImages(post.entry.filePath ?? `src/content/blog/${post.id}.md`, markdown);
-const html = renderBlogMarkdown(markdown, { resolveImage: (src) => images.get(src) });
+const html = await renderPost(post);
+const ogImage = await postOgImage(post);
 ---
-<Base title={post.title} description={post.description} current="/blog/">
+<Base
+  title={post.title}
+  description={post.description}
+  current="/blog/"
+  ogImage={ogImage}
+  article={{ publishedTime: post.createdAt, modifiedTime: post.updatedAt }}
+>
   {older && <link slot="head" rel="prev" href={older.url} />}
   {newer && <link slot="head" rel="next" href={newer.url} />}
   <article class="post">
@@ -105,6 +66,7 @@ const html = renderBlogMarkdown(markdown, { resolveImage: (src) => images.get(sr
       ) : <span />}
     </nav>
     <p class="back small"><a href="/blog/">Blog の一覧へ</a> <span class="muted">(キーボードの ← → でも移動できます)</span></p>
+    <p class="feed small"><RssLink /></p>
   </article>
 </Base>
 
@@ -171,6 +133,10 @@ const html = renderBlogMarkdown(markdown, { resolveImage: (src) => images.get(sr
   }
   .back {
     margin-top: 24px;
+    text-align: center;
+  }
+  .feed {
+    margin-top: 8px;
     text-align: center;
   }
   @media (max-width: 560px) {

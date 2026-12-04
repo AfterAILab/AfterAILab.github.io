@@ -1,15 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RssLink from '../../components/RssLink.astro';
 import { getBlogPosts } from '../../lib/blog';
+import { BLOG_OG_IMAGE } from '../../lib/blog-post';
 
 const posts = await getBlogPosts();
 const description = 'AfterAI の記事を新しい順に並べています。';
 ---
-<Base title="Blog" description={description} current="/blog/">
+<Base title="Blog" description={description} current="/blog/" ogImage={BLOG_OG_IMAGE}>
   <section class="blog-head">
     <span class="eyebrow">Blog</span>
     <h1>Blog</h1>
     <p class="lead">AfterAI の記事です。新しい順に並べています。</p>
+    <p class="feed small"><RssLink /></p>
   </section>
 
   {posts.length > 0 ? (
@@ -38,6 +41,9 @@ const description = 'AfterAI の記事を新しい順に並べています。';
     margin-top: 12px;
     font-size: 1.08rem;
     color: var(--color-text-secondary);
+  }
+  .feed {
+    margin-top: 8px;
   }
   .blog-list {
     list-style: none;
