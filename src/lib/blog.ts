@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { checkBlogImages } from './blog-images';
+import { excerpt, openingHeading } from './blog-text';
 
 /** A blog post: one Markdown file, src/content/blog/slug.md. */
 export interface BlogPost {
@@ -27,28 +28,6 @@ export interface BlogPost {
 /** The writer's day of a moment ("2026-11-20T14:03:12+09:00" → "2026-11-20"): its date part, in its own offset. */
 function dayOf(moment: string): string {
   return moment.slice(0, 10);
-}
-
-/** The `# heading` the body opens with, if any. */
-function openingHeading(body: string): string | undefined {
-  const m = body.trimStart().match(/^#[ \t]+([^\n]+)/);
-  return m?.[1].replace(/[ \t]+#+[ \t]*$/, '').trim() || undefined;
-}
-
-/** The opening of the first paragraph, as plain text. */
-function excerpt(body: string, max = 110): string {
-  const block = body
-    .split(/\n\s*\n/)
-    .map((b) => b.trim())
-    .find((b) => b && !/^(#|!\[|```|<|\||-{3,}|>)/.test(b));
-  if (!block) return '';
-  const text = block
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`~]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return text.length > max ? `${text.slice(0, max)}…` : text;
 }
 
 let postsCache: Promise<BlogPost[]> | undefined;
