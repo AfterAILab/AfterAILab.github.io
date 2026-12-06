@@ -3,9 +3,11 @@
 //   1. expectations on its HTML, run in a bare V8 context (no console, no Node APIs), and
 //   2. expectations on what it gives Kakiaji for posting a text (inspect, rewriteImages), and
 //   3. on macOS, that JavaScriptCore (what Kakiaji uses) renders every case byte for byte as V8 does,
-//      since the site renders with Node and the preview must match it, and inspects and rewrites alike, and
+//      since the site renders with Node and the preview must read Markdown as it does (only code blocks differ, on
+//      purpose: Kakiaji's carry github-light and github-dark as CSS variables), and inspects and rewrites alike,
 //   4. that the preview-only bundle (kakiaji-markdown.js, the App Store builds') renders exactly as the posting
-//      bundle does and holds nothing of posting.
+//      bundle does and holds nothing of posting, and
+//   5. that the site's own render (render.ts without options) still colours code with github-dark inline.
 // Usage: pnpm test:renderer
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -13,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { build } from 'esbuild';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const work = mkdtempSync(join(tmpdir(), 'blog-renderer-'));
@@ -53,9 +56,20 @@ const cases = [
   ['reference-style images resolve too', '![a][p]\n\n[p]: ./p.png', (h) => h.includes('src="file:///docs/p.png"'), 'file:///docs/'],
   ['an unsafe image source is emptied', '![a](javascript:x)', (h) => h.includes('src=""'), 'file:///docs/'],
   ['without a base, images stay as written', '![a](./p.png)', (h) => h.includes('src="./p.png"')],
-  ['code is coloured by Shiki', '```js\nconst a = 1;\n```', (h) => h.includes('class="shiki github-dark"') && h.includes('>const</span>') && h.includes('> =</span>')],
-  ['code without a language still gets the code style', '```\nplain\n```', (h) => h.includes('class="shiki github-dark"')],
-  ['an unknown language falls back to plain text', '```nosuchlang\nx\n```', (h) => h.includes('class="shiki github-dark"')],
+  // Kakiaji's page picks github-light or github-dark by its appearance from CSS variables; nothing is coloured inline.
+  // (The site's own pages keep github-dark inline: render.ts's default.)
+  [
+    'code is coloured by Shiki, light and dark',
+    '```js\nconst a = 1;\n```',
+    (h) =>
+      h.includes('class="shiki shiki-themes github-light github-dark"') &&
+      h.includes('--shiki-light-bg:#fff;--shiki-dark-bg:#24292e') &&
+      h.includes('<span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span>') &&
+      h.includes('> =</span>') &&
+      !/[";]color:|background-color:/.test(h),
+  ],
+  ['code without a language still gets the code style', '```\nplain\n```', (h) => h.includes('class="shiki shiki-themes github-light github-dark"')],
+  ['an unknown language falls back to plain text', '```nosuchlang\nx\n```', (h) => h.includes('class="shiki shiki-themes github-light github-dark"')],
   ['footnotes', '本文[^1]\n\n[^1]: 注。', (h) => h.includes('class="footnotes"') && h.includes('脚注')],
 ];
 
@@ -297,6 +311,25 @@ if (existsSync(jsc)) {
   }
   console.log(previewFailed ? `${previewFailed} preview-bundle expectations failed` : 'the preview bundle renders as the posting bundle and holds nothing of posting');
   failed += previewFailed;
+}
+
+// The site's own pages: render.ts's default, github-dark written inline, as before Kakiaji's light code blocks.
+{
+  const entry = join(work, 'site-entry.mjs');
+  writeFileSync(entry, `import { renderBlogMarkdown } from ${JSON.stringify(join(root, 'src/lib/blog-markdown/render.ts'))};\nglobalThis.SiteRender = renderBlogMarkdown;\n`);
+  await build({ entryPoints: [entry], outfile: join(work, 'site.js'), bundle: true, format: 'iife', platform: 'neutral',
+    mainFields: ['module', 'main'], logLevel: 'warning' });
+  const site = vm.createContext({});
+  vm.runInContext(readFileSync(join(work, 'site.js'), 'utf8'), site);
+  const html = site.SiteRender('```markdown\n# Head\n```');
+  const ok = html.includes('<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8"')
+    && html.includes('<span style="color:#79B8FF;font-weight:bold"># Head</span>') && !html.includes('--shiki-');
+  if (!ok) {
+    failed++;
+    console.error(`✗ the site's render colours code with github-dark inline\n  ${JSON.stringify(html)}`);
+  } else {
+    console.log("the site's own render colours code with github-dark inline");
+  }
 }
 
 process.exit(failed ? 1 : 0);

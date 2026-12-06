@@ -1,6 +1,6 @@
 /**
  * The preview's render for Kakiaji, shared by both of its bundles (scripts/build-blog-renderer.mjs): the site's
- * renderer with relative images resolved against the document's folder.
+ * renderer with relative images resolved against the document's folder, and code coloured for both light and dark.
  */
 import { renderBlogMarkdown } from './render';
 
@@ -10,6 +10,8 @@ const RELATIVE = /^(?![a-z][a-z0-9+.-]*:|\/|#)/i;
 export function render(markdown: string, imageBase = ''): string {
   return renderBlogMarkdown(markdown, {
     sourcePositions: true,
+    // Light code blocks in a light preview or PDF, dark in a dark one (Kakiaji's stylesheet picks).
+    codeThemes: 'light-dark',
     resolveImage: (src) => {
       if (!imageBase || !src || !RELATIVE.test(src)) return undefined;
       const path = src.replace(/^\.\//, '');

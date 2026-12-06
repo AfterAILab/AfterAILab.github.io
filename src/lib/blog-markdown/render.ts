@@ -7,7 +7,9 @@
  * - A line break between two wide (Japanese) characters is dropped (./join-wide-lines.ts).
  * - Smart punctuation: "…" → “…”, -- → –, ... → ….
  * - Raw HTML in the text is left out, and links or images with a scheme other than http(s), mailto or tel lose it.
- * - Headings get GitHub-style ids; code blocks are coloured by Shiki (github-dark).
+ * - Headings get GitHub-style ids; code blocks are coloured by Shiki (github-dark). Kakiaji asks for both github-light
+ *   and github-dark (`codeThemes: 'light-dark'`), as CSS variables its own stylesheet picks from; the site's own
+ *   pages keep github-dark's inline colours, unchanged.
  */
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -25,6 +27,7 @@ import type { Root as HastRoot, Element, ElementContent } from 'hast';
 import remarkJoinWideLines from './join-wide-lines';
 
 import githubDark from 'shiki/themes/github-dark.mjs';
+import githubLight from 'shiki/themes/github-light.mjs';
 import langBash from 'shiki/langs/bash.mjs';
 import langCss from 'shiki/langs/css.mjs';
 import langDiff from 'shiki/langs/diff.mjs';
@@ -61,14 +64,21 @@ export interface RenderOptions {
   resolveImage?: (src: string) => ResolvedImage | undefined;
   /** Adds `data-sourcepos="line:col-line:col"` to block elements (Kakiaji opens its preview at the caret's line). */
   sourcePositions?: boolean;
+  /**
+   * 'dark' (the default, the site's): github-dark's colours inline. 'light-dark' (Kakiaji's preview and PDF): no colour
+   * inline, but both themes' as CSS variables (`--shiki-light`, `--shiki-dark`, and `-bg` on the block) for the
+   * page's stylesheet to choose from by its appearance.
+   */
+  codeThemes?: 'dark' | 'light-dark';
 }
 
 const SHIKI_THEME = 'github-dark';
+const SHIKI_THEMES = { light: 'github-light', dark: 'github-dark' };
 
 let highlighter: ReturnType<typeof createHighlighterCoreSync> | undefined;
 function getHighlighter() {
   highlighter ??= createHighlighterCoreSync({
-    themes: [githubDark],
+    themes: [githubDark, githubLight],
     langs: [
       langBash, langCss, langDiff, langGo, langHtml, langJavascript, langJson, langJsx, langMarkdown, langPython,
       langRust, langShellscript, langSql, langSwift, langToml, langTsx, langTypescript, langYaml,
@@ -195,7 +205,7 @@ export function renderBlogMarkdown(markdown: string, options: RenderOptions = {}
     .use(rehypeHeadingIds)
     .use(rehypeSourcePositions(options.sourcePositions ?? false))
     .use(rehypeShikiFromHighlighter, getHighlighter(), {
-      theme: SHIKI_THEME,
+      ...(options.codeThemes === 'light-dark' ? { themes: SHIKI_THEMES, defaultColor: false as const } : { theme: SHIKI_THEME }),
       // No time limit per line: with one, a slow first run (grammar compilation) left the rest of a line
       // uncoloured, so the result depended on the machine and Kakiaji's preview could differ from the site.
       tokenizeTimeLimit: 0,
