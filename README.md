@@ -30,6 +30,7 @@ pnpm test:blog-text    # Blog 記事の本文から取るタイトルと説明�
 | `astro.config.mjs` | 旧 URL(`/ja/*`、`/vpp/demo/` など)からのリダイレクト |
 | `_admin/` | 印刷用など運用メモ(サイトには含まれない) |
 | `src/lib/podcast.ts` + `src/pages/weekly/podcast.xml.ts` | 音声付録のポッドキャスト「AfterAI Weekly」の番組情報と RSS(`/weekly/podcast.xml`)。カバー画像は `public/img/podcast/cover.jpg` |
+| `public/okiload/` | Mac アプリ Okiload の販売ページ(`/okiload/`、日本語は `/okiload/ja/`)、プライバシーポリシー、返金ポリシー。Kakiaji の `public/kakiaji/` と同じく Astro を通さない静的 HTML で、スタイルは `assets/site.css`。同じフォルダが Sparkle の `appcast.xml` と更新の zip を配信する(下の「Okiload のアップデートを公開する」) |
 | `scripts/` | 画像と音声の前処理。`weekly-images.sh`(Weekly 画像の縮小・WebP 生成)、`weekly-audio.sh`(音声付録を m4a に変換)、`og-images.sh`(/apps/ /vpp/ /about/ と Blog の OG 画像を合成)、`blog-images.sh`(Blog の画像の縮小・メタデータ除去) |
 
 ## Blog に記事を書く
@@ -85,6 +86,16 @@ Kakiaji から投稿した記事は、GitHub の API で `main` に直接コミ�
 4. push すると号ページにプレイヤーが出て、一覧にヘッドホンの印が付き、`/weekly/podcast.xml` にエピソードが増える。Spotify(https://open.spotify.com/show/0vCoTOQ87A6zBSC5mrIwbA)はこの RSS から取り込む(数時間かかることがある)。Substack の号に埋め込むときは、Spotify に出たエピソードの URL を貼る。
 
 音声ファイルと `audio` の片方だけがあるとビルドが失敗する。公開したエピソードを別の号に付け替えないこと(エピソードの ID が号から作られるので、アプリで新しいエピソードとして出し直される)。
+
+## Okiload のアップデートを公開する
+
+Okiload(リポジトリは `AfterAILab/okiload`)は 1 日 1 回 `https://afterai.dev/okiload/appcast.xml` を見て、そこに載った zip で自分を更新する(Sparkle)。手順の全体は、そのリポジトリの `docs/release-checklist.md`。
+
+1. Okiload のリポジトリで `make release … && make notarize && make appcast` を実行する。`dist/` に `appcast.xml` と `Okiload-<版>-<ビルド番号>.zip` ができる(差分の `.delta` ができることもある)。appcast の各項目には zip の EdDSA 署名が入る。`generate_appcast` は既定で appcast に新しい 3 版だけを載せ、差分の元にも使わない古い zip は `dist/old_updates/` に移す。
+2. `dist/appcast.xml` と、それが指す zip・`.delta` を全部 `public/okiload/` にコピーし(`dist/old_updates/` はコピーしない)、コミットして push する。`*.zip` は `.gitignore` で除外しているが、`public/okiload/` 直下の zip だけは例外にしてある。販売ページ(`public/okiload/index.html` と `ja/index.html`)のダウンロードボタンも新しい zip に向け直す。
+3. 配信を確かめる: `curl -I https://afterai.dev/okiload/appcast.xml` が 200 で、appcast に書かれた zip の URL がダウンロードできること。
+
+`appcast.xml` は署名ごと `make appcast` が書くので、手で直さない。
 
 ## デプロイ
 

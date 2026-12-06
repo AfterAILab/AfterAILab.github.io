@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Okiload (Beta) keeps your MacBook awake with its lid closed while work is in progress, and lets it sleep again when the work is done, the battery runs low, or it gets hot. $5.99, one-time (plus tax where applicable). Free for 7 days.">
+  <link rel="canonical" href="https://afterai.dev/okiload/">
+  <link rel="alternate" hreflang="en" href="https://afterai.dev/okiload/">
+  <link rel="alternate" hreflang="ja" href="https://afterai.dev/okiload/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://afterai.dev/okiload/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Okiload (Beta) — Keep a MacBook awake while work is in progress</title>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Okiload <span class="badge">Beta</span></a>
+      <nav class="site-nav" aria-label="Main"><a href="#price">Price</a><a href="#requirements">Requirements</a><a href="ja/" lang="ja" hreflang="ja">日本語</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">Close the lid.<br>The work goes on.</h1>
+        <p>Okiload is a menu bar app that keeps your MacBook awake with its lid closed while work is in progress, and lets it sleep again when the work is done.</p>
+        <p>$5.99, one-time (plus tax where applicable). Free to try for 7 days.</p>
+        <div class="actions">
+          <a class="button" href="https://afterai.dev/okiload/Okiload-1.0-100.zip">Download for Mac</a>
+          <a class="button secondary" href="https://buy.polar.sh/polar_cl_4SjLxkCYcuNRtW19ENqwpe9Z4MD2IRYppsH0900qosk">Buy — $5.99</a>
+        </div>
+        <span class="compatibility">macOS 14 or later · Apple silicon and Intel</span>
+      </section>
+      <figure class="showcase">
+        <div class="menubar" aria-hidden="true"><span class="on">☀︎</span><span>Fri 23:40</span></div>
+        <ul class="menu" aria-label="Part of Okiload’s menu">
+          <li class="dim">Awake with the lid closed — always on</li>
+          <li class="rule" role="separator"></li>
+          <li class="indent check">Always On</li>
+          <li class="indent">Off</li>
+          <li class="rule" role="separator"></li>
+          <li class="sub">Safety</li>
+          <li class="dim">Battery 64%</li>
+        </ul>
+        <figcaption>Shown in Always On. The menu bar shows ☀︎ while the Mac is held awake, an outlined sun while Okiload would hold it but cannot yet (for example, before the helper is allowed), and 🌙 otherwise. The menu also lists the sessions Okiload is watching (up to eight), by folder name.</figcaption>
+      </figure>
+      <section class="features" aria-labelledby="features">
+        <h2 id="features">Awake only while it matters.</h2>
+        <dl>
+          <div><dt>Only while work is in progress</dt><dd>Hooks tell Okiload when work starts and ends. While work is in progress, the Mac stays awake with its lid closed. Once none is left (the work is done, or it is waiting for your reply), the Mac is free to sleep. Okiload can also pick up sessions that were already running when it opened.</dd></div>
+          <div><dt>Stops before it hurts</dt><dd>On battery, it lets the Mac sleep at 10% (or 20, 30 or 50%, your choice). It lets go when macOS reports the Mac is getting hot. Quitting, or a crash, lets the Mac sleep again, and the helper keeps its own last check at 5% battery or critical heat.</dd></div>
+          <div><dt>Undoes only what it did</dt><dd>The helper turns sleep back on only if it was the one that turned it off: a <code>sudo pmset -a disablesleep 1</code> you set before Okiload held the Mac stays as it is. Okiload adds its hooks to a settings file, next to yours, and normally keeps a backup of the file from before its last change; if it cannot, it tells you. A settings file it cannot read, or cannot rewrite faithfully, stays untouched.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="setup">
+        <h2 id="setup">Set up in a minute.</h2>
+        <ol class="steps">
+          <li><strong>Move Okiload to Applications, then open it.</strong> It lives in the menu bar and opens at login (menu › Open at Login turns that off).</li>
+          <li><strong>Enable the Helper…</strong> and allow Okiload in System Settings › General › Login Items &amp; Extensions. On macOS, only an administrator can stop a Mac sleeping when its lid closes.</li>
+          <li><strong>Set it up with the connect item in the menu.</strong> It adds hooks that tell Okiload when work starts and ends. Disconnect from the same menu.</li>
+          <li><strong>Close the lid and let it work.</strong> Choose the automatic mode (the default), Always On (until you turn it off; the safety stops still apply) or Off.</li>
+        </ol>
+        <p class="note">A closed MacBook in a bag gets warm. Okiload lets it sleep when macOS reports heat, but give it some air when you can.</p>
+      </section>
+      <section class="split" aria-label="Price and requirements">
+        <div id="price">
+          <h2>Price</h2>
+          <p class="price">$5.99<small>one-time purchase, plus tax where applicable</small></p>
+          <ul>
+            <li>The 7-day free trial starts the first time you open Okiload. No account or card needed.</li>
+            <li>Buy here or from the menu (Buy Okiload…). Payment is handled by Polar. After paying, find your licence key in Polar’s customer portal and paste it into Enter License Key….</li>
+            <li>To move to another Mac, choose Deactivate This Mac… first.</li>
+            <li>When the trial ends without a key, Okiload stops keeping the Mac awake.</li>
+            <li>Okiload looks for updates once a day and downloads them by itself; Check for Updates… looks right away and asks you before installing. A downloaded update installs when you quit, once Okiload has gone 10 minutes without asking to hold the Mac awake and none of its menus or dialogs is open, or when you choose it from the menu.</li>
+            <li><a href="refund/">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div id="requirements">
+          <h2>Requirements</h2>
+          <ul>
+            <li>macOS 14 Sonoma or later, on a Mac with Apple silicon or Intel. It is made for MacBooks, whose lid closes.</li>
+            <li>An administrator to allow the helper once in System Settings.</li>
+            <li>Try it free for 7 days to check that it works with your setup.</li>
+            <li>An internet connection to activate a licence key. Okiload can check the key with Polar again once a day or more has passed since it was activated or last checked successfully. Offline, a key keeps working for up to 30 days after its last successful check.</li>
+          </ul>
+        </div>
+      </section>
+      <section aria-labelledby="contact">
+        <h2 id="contact">Questions?</h2>
+        <p>Write to AfterAI at <a href="mailto:info@afterai.dev?subject=Okiload">info@afterai.dev</a>. Read how Okiload handles your data in the <a href="privacy/">Privacy Policy</a>.</p>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Footer"><a href="privacy/">Privacy Policy</a><a href="refund/">Refund Policy</a><a href="mailto:info@afterai.dev?subject=Okiload">Contact</a></nav>
+      <a href="https://afterai.dev/">AfterAI Inc.</a>
+    </footer>
+  </div>
+</body>
+</html>

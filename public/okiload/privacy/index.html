@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What Okiload reads on your Mac, what it sends, and to whom.">
+  <link rel="canonical" href="https://afterai.dev/okiload/privacy/">
+  <link rel="alternate" hreflang="en" href="https://afterai.dev/okiload/privacy/">
+  <link rel="alternate" hreflang="ja" href="https://afterai.dev/okiload/ja/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://afterai.dev/okiload/privacy/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>Privacy Policy — Okiload</title>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">Okiload <span class="badge">Beta</span></a>
+      <nav class="site-nav" aria-label="Main"><a href="../refund/">Refund Policy</a><a href="../ja/privacy/" lang="ja" hreflang="ja">日本語</a></nav>
+    </header>
+    <main class="document">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective December 7, 2026</p>
+      <p>This policy covers Okiload for Mac, published by AfterAI Inc. and sold directly through Polar. Okiload has no AfterAI account, ads, tracking, or analytics. It connects to the internet only for the licence and for updates, as described below.</p>
+
+      <h2>What Okiload reads from Claude Code</h2>
+      <ul>
+        <li><strong><code>~/.claude/settings.json</code></strong>: when you choose Connect to Claude Code…, Okiload adds its hooks to this file and keeps your other settings and hooks (the file’s formatting, such as spacing, the order of keys, and how numbers are written, may change). It counts as its own only hooks whose command has exactly the form it writes, running Okiload, or an earlier development build of it, from inside an app wherever that app is (for example <code>'/Applications/Okiload.app/Contents/MacOS/Okiload' --hook claude-code</code>), and leaves every other hook alone. When it changes the file, it keeps the file as it was before the change in <code>settings.json.okiload-backup</code> beside it, in <code>~/.claude</code>, replacing the previous copy. If <code>settings.json</code> is a symbolic link, Okiload writes to the file it points to and leaves the link in place. It writes each new file under a temporary name beside it (such as <code>.settings.json.okiload-</code> followed by a random ID) and then moves it into place. The temporary file holds a copy of the settings; it is normally moved into place or deleted when the write ends, but one can be left behind, for example if Okiload is stopped in the middle of writing (by a crash). If the file cannot be read or written, is not JSON that Okiload can rewrite without changing what it means, or cannot be changed safely (for example, because a link, a folder, or a locked file is where the backup goes), Okiload leaves the file as it is, and if you chose Connect or Disconnect, it tells you why. In the rare case that the backup cannot be put in place after the file has been changed, the change stays and the earlier backup is not replaced. Okiload then always tells you so, even if you did not choose Connect or Disconnect, and deletes the temporary copy of the file as it was before the change; if it cannot delete it, it tells you where that copy is, so you can delete it when you no longer need it. If <code>~/.claude</code> is moved or replaced at that very moment, the copy can be left behind without being named, or named at the folder’s old location. Disconnect from Claude Code… removes the hooks. Okiload also reads the file whenever you open its menu, to show whether it is connected, and each time Okiload starts, to see whether its hooks point to this copy of the app; if they point to another copy (say the app has moved) or some are missing, it updates them.</li>
+        <li><strong>Hook events</strong>: Claude Code runs Okiload when a session starts or ends, when you send a prompt, before and after it uses a tool, when it notifies you, and when a turn stops, and passes it the event’s details. Okiload reads them in and uses three fields: the session ID, the event’s name (to tell whether the session is working, waiting, or over), and the working folder. Your prompt, the tools’ input and output, and everything else in the event are dropped without being kept, shown, or sent.</li>
+        <li><strong><code>~/.claude/sessions</code></strong>: every 5 seconds, Okiload reads Claude Code’s own record of its running sessions: each one’s process ID, session ID, working folder, whether it is busy or idle, when its process registered, when its status last changed, and when the entry was last updated (used if the status time is missing). Okiload keeps what it reads there in memory only, and never writes in that folder.</li>
+      </ul>
+      <p>Okiload does not open your conversation history, your code, or any other file in <code>~/.claude</code>.</p>
+
+      <h2>What stays on your Mac</h2>
+      <ul>
+        <li><strong>Sessions</strong>: in <code>~/Library/Application Support/Okiload/Sessions</code>, one small file per Claude Code session the hooks report, with its ID, the agent’s name (claude-code), whether it is working or waiting, its working folder, the process ID and start time of Claude Code, and when it last changed. A file is deleted when its session ends; while Okiload is open, also when its Claude Code process is gone or after a day without news. The menu shows each session’s folder name.</li>
+        <li><strong>Processes</strong>: to tell whether Claude Code is still running, Okiload looks up processes by their ID and reads their parent, name, and start time.</li>
+        <li><strong>Power and heat</strong>: Okiload and its helper read the battery level, whether the Mac is on power, and the heat level macOS reports.</li>
+        <li><strong>Settings</strong>: the mode, the battery floor, the date you first opened Okiload (for the trial), whether it has set itself to open at login, and the update checker’s state, in the app’s preferences.</li>
+        <li><strong>Licence</strong>: the licence key you enter, its activation ID, the shortened form of the key and its expiry date if Polar returns them, and when it was last activated or checked successfully, in your login keychain.</li>
+        <li><strong>The helper</strong> runs as an administrator only to turn the Mac’s “disable sleep” setting on and off. It keeps a marker file in <code>/Library/Application Support/Okiload</code> so that it undoes only what it turned on, and writes short status messages (such as “backstop engaged”) to the system log.</li>
+        <li><strong>Updates</strong> are downloaded into <code>~/Library/Caches/dev.afterai.okiload</code> to be installed from there.</li>
+        <li><strong>Network storage</strong>: macOS keeps Okiload’s web data in <code>~/Library/HTTPStorages/dev.afterai.okiload</code>, and may keep cookies a server sets in <code>~/Library/HTTPStorages/dev.afterai.okiload.binarycookies</code>. macOS sends a cookie back only with later requests to the site it belongs to.</li>
+      </ul>
+      <p>Apart from the licence details sent to Polar, described below, and any cookies sent back to the site that set them, none of this leaves your Mac.</p>
+
+      <h2>What Okiload sends</h2>
+      <ul>
+        <li><strong>Licence, to Polar</strong> (<code>api.polar.sh</code>), only once you have entered a key; the free trial sends nothing to Polar. These requests carry macOS’s standard User-Agent, which names the app’s build number and the versions of macOS’s networking components (“Okiload/<em>build</em> CFNetwork/… Darwin/…”).<ul><li>When you enter a key, Okiload activates it on this Mac: it sends the key, AfterAI’s Polar organization ID, and your Mac’s name (as set in System Settings) as the activation’s label, so you can tell your Macs apart. Polar returns an activation ID.</li><li>Once a day or more has passed since the key was activated or last checked successfully, Okiload can check it again: it sends the key, the organization ID, and the activation ID.</li><li>Deactivate This Mac… sends the same three to free the activation.</li></ul></li>
+        <li><strong>Update checks, to afterai.dev</strong>, during the trial too: once a day, and when you choose Check for Updates…, Okiload’s updater (Sparkle) downloads <code>https://afterai.dev/okiload/appcast.xml</code>, and it downloads updates from the same place. The request names the versions of the app and of Sparkle (for example “Okiload/1.0 Sparkle/2.10.1”). It does not send a profile of your Mac.</li>
+      </ul>
+      <p>Like any web request, these reach the server with your IP address and standard request information. afterai.dev is hosted on GitHub Pages, so GitHub receives the update requests under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+      <h2>Buying Okiload</h2>
+      <p>Buy Okiload… and the Buy button open Polar’s checkout in your browser. Polar is the merchant of record: it takes your payment and billing details and gives you the licence key in its customer portal, under the <a href="https://polar.sh/legal/privacy-policy">Polar Privacy Policy</a>. AfterAI receives from Polar the details of your order, such as your email address and name, and the activations of your key, and uses them to provide the licence, handle refunds, and answer you. AfterAI does not receive your card details.</p>
+
+      <h2>Retention and deletion</h2>
+      <p>To remove Okiload and what it keeps on your Mac: choose Deactivate This Mac… (if you entered a key), Disconnect from Claude Code…, and Remove the Helper, then quit Okiload and move it to the Trash. You can then delete <code>~/Library/Application Support/Okiload</code>, <code>~/Library/Preferences/dev.afterai.okiload.plist</code>, <code>~/Library/Caches/dev.afterai.okiload</code>, <code>~/Library/HTTPStorages/dev.afterai.okiload</code>, <code>~/Library/HTTPStorages/dev.afterai.okiload.binarycookies</code>, <code>/Library/Application Support/Okiload</code>, the keychain item <code>dev.afterai.okiload.license</code>, <code>~/.claude/settings.json.okiload-backup</code>, and any leftover temporary file: in <code>~/.claude</code>, one whose name begins with <code>.settings.json.okiload-</code>; beside the file <code>settings.json</code> links to, if it is a link, one named after that file with a dot before it and <code>.okiload-</code> after it (for example <code>.claude-settings.json.okiload-</code>…).</p>
+      <p>Polar and AfterAI keep order records as long as needed to provide your licence and meet tax and accounting obligations.</p>
+
+      <h2>If you contact us</h2>
+      <p>We use your email address and the information you send to respond to your request. We keep correspondence as needed to handle your request and meet applicable obligations. To ask about this policy or request access to or deletion of the information we hold about you, email <a href="mailto:info@afterai.dev">info@afterai.dev</a>.</p>
+    </main>
+    <footer>
+      <nav aria-label="Footer"><a href="../">Okiload</a><a href="../refund/">Refund Policy</a></nav>
+      <a href="https://afterai.dev/">AfterAI Inc.</a>
+    </footer>
+  </div>
+</body>
+</html>

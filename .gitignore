@@ -81,6 +81,8 @@ logs/
 *.zip
 *.tar.gz
 *.rar
+# …except Okiload's update archives, which Sparkle downloads from /okiload/
+!public/okiload/*.zip
 
 # Local development
 .ruby-version
