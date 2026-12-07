@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Okiload（Beta）は、作業中は蓋を閉じた MacBook を眠らせないメニューバーアプリです。作業が終わる、バッテリーが減る、本体が熱くなると、また眠れるようにします。$5.99（買い切り。税は国によって別にかかります）、7日間無料。">
+  <meta name="description" content="Okiload（Beta）は、蓋を閉じても MacBook を眠らせないメニューバーアプリです。対応するエージェントの作業なら、終わったところで自動的に眠らせます。$5.99（買い切り。税は国によって別にかかります）、7日間無料。">
   <link rel="canonical" href="https://afterai.dev/okiload/ja/">
   <link rel="alternate" hreflang="en" href="https://afterai.dev/okiload/">
   <link rel="alternate" hreflang="ja" href="https://afterai.dev/okiload/ja/">
   <link rel="alternate" hreflang="x-default" href="https://afterai.dev/okiload/">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="../assets/site.css">
-  <title>Okiload（Beta）— 作業中は、蓋を閉じた Mac を眠らせない</title>
+  <title>Okiload（Beta）— 蓋を閉じても、MacBook を眠らせない</title>
 </head>
 <body>
   <div class="wrap">
@@ -21,44 +21,48 @@
     <main>
       <section class="hero" aria-labelledby="title">
         <h1 id="title"><span>蓋を閉じても、</span><span>作業は続く。</span></h1>
-        <p><span>Okiload は、</span><span>作業中は</span><span>蓋を閉じた MacBook を眠らせない</span><span>メニューバーアプリです。</span><span>作業が終われば、また眠れるようにします。</span></p>
+        <p><span>蓋を閉じても MacBook を</span><span>眠らせない</span><span>メニューバーアプリです。</span><span>対応するエージェントの作業なら、</span><span>終わったところで</span><span>自動的に眠らせます。</span></p>
         <p><span>$5.99（買い切り。</span><span>税は国によって別にかかります）。</span><span>7日間無料で試せます。</span></p>
         <div class="actions">
           <a class="button" href="https://afterai.dev/okiload/Okiload-1.0-100.zip">Mac 版をダウンロード</a>
           <a class="button secondary" href="https://buy.polar.sh/polar_cl_4SjLxkCYcuNRtW19ENqwpe9Z4MD2IRYppsH0900qosk">購入する — $5.99</a>
         </div>
-        <span class="compatibility">macOS 14 以降 · Apple シリコン・Intel</span>
+        <span class="compatibility">macOS 26 以降 · Apple シリコン（M1 以降）の MacBook</span>
       </section>
       <figure class="showcase">
         <div class="menubar" aria-hidden="true"><span class="on">☀︎</span><span>金 23:40</span></div>
         <ul class="menu" aria-label="Okiload のメニューの一部">
-          <li class="dim">蓋を閉じても起きています — 常にオン</li>
+          <li class="dim">蓋を閉じても起きています — 2 件のエージェントが作業中</li>
           <li class="rule" role="separator"></li>
-          <li class="indent check">常にオン</li>
+          <li class="indent check">自動（エージェントの作業中だけ）</li>
+          <li class="indent">常にオン</li>
           <li class="indent">オフ</li>
+          <li class="rule" role="separator"></li>
+          <li class="dim">エージェントのセッション</li>
+          <li class="dim indent">● web-app（作業中）</li>
+          <li class="dim indent">● api-server（作業中）</li>
+          <li class="dim indent">○ notes（待機中）</li>
           <li class="rule" role="separator"></li>
           <li class="sub">安全装置</li>
           <li class="dim">バッテリー 64%</li>
         </ul>
-        <figcaption>図は「常にオン」のときの表示です。Mac を起こしている間、メニューバーには ☀︎、起こしたいのにまだ起こせないとき（ヘルパーを許可する前など）は輪郭だけの太陽、そうでないときは 🌙 が出ます。メニューには、Okiload が見ているセッションも（8 件まで）フォルダ名で並びます。</figcaption>
+        <figcaption>作業中の 2 件が残っているあいだは、蓋を閉じても眠りません。どちらも終わるか、あなたの返事を待って止まると、☀︎ が 🌙 に変わり、Mac はそのまま眠ります。</figcaption>
       </figure>
       <section class="features" aria-labelledby="features">
         <h2 id="features"><span>起きているのは、</span><span>必要なときだけ。</span></h2>
         <dl>
-          <div><dt>作業中だけ</dt><dd>hooks が、作業の始まりと終わりを Okiload に知らせます。作業中は蓋を閉じても Mac が起きたまま。作業中のものがなくなると（作業が終わったり、あなたの返事を待って止まったりすると）、Mac は眠れるようになります。Okiload を開く前から動いていたセッションも拾えます。</dd></div>
-          <div><dt>危なくなる前に止める</dt><dd>バッテリー駆動中は残量 10%（20・30・50% も選べます）で眠れるようにします。macOS が本体の高温を知らせたときも止めます。アプリを終了したり、落ちたりしても元に戻ります。ヘルパーも自分で、残量 5% と危険な高温を見張っています。</dd></div>
-          <div><dt>戻すのは自分の変更だけ</dt><dd>ヘルパーがスリープを元に戻すのは、自分で止めたときだけ。Okiload が Mac を起こす前にあなたが実行した <code>sudo pmset -a disablesleep 1</code> は、そのまま残ります。hooks は設定ファイルに、あなたの hooks と並べて足します。直近の書き換えの前のファイルは、ふつうはバックアップに残し、残せなかったときはそのことを知らせます。読めない、または意味を変えずに書き直せない設定ファイルには手を付けません。</dd></div>
+          <div><dt>作業中だけ</dt><dd>自動モードにしておけば、エージェント作業中は蓋を閉じても Mac が起きたまま。作業中のものがなくなったら（作業が終わったり、あなたの返事を待って止まったりしたら）、Mac は眠ります。</dd></div>
+          <div><dt>危なくなる前に止める</dt><dd>バッテリー駆動中は残量 10%（20・30・50% も選べます）で眠るようにします。macOS が本体の高温を知らせたときも止めます。</dd></div>
         </dl>
       </section>
       <section aria-labelledby="setup">
         <h2 id="setup"><span>すぐに</span><span>使い始められます。</span></h2>
         <ol class="steps">
           <li><strong>Okiload を「アプリケーション」フォルダに移してから開く。</strong>メニューバーに常駐し、ログイン時に開きます（メニューの「ログイン時に開く」で切れます）。</li>
-          <li><strong>「ヘルパーを有効にする…」</strong>を選び、システム設定の「一般 › ログイン項目と機能拡張」で Okiload を許可します。macOS では、蓋を閉じたときのスリープを止められるのは管理者権限だけです。</li>
-          <li><strong>メニューの連携の項目で設定する。</strong>作業の始まりと終わりを Okiload に知らせる hooks が足されます。同じメニューから解除できます。</li>
-          <li><strong>蓋を閉じて任せる。</strong>自動のモード（既定）、「常にオン」（切るまで。安全装置は効きます）、「オフ」から選べます。</li>
+          <li><strong>「ヘルパーを有効にする…」</strong>を選び、システム設定の「一般 › ログイン項目と機能拡張」で Okiload を許可します。</li>
+          <li><strong>蓋を閉じて任せる。</strong>メニューでエージェントとの連携をオンにしておきます。モードは自動（既定）、「常にオン」、「オフ」から選べます。</li>
         </ol>
-        <p class="note">蓋を閉じた MacBook は、カバンの中では熱がこもります。Okiload は macOS が高温を知らせると眠れるようにしますが、できるだけ風の通る所に置いてください。</p>
+        <p class="note">蓋を閉じた MacBook は、カバンの中では熱がこもります。Okiload は macOS が高温を知らせると眠るようにしますが、できるだけ風の通る所に置いてください。</p>
       </section>
       <section class="split" aria-label="価格と動作環境">
         <div id="price">
@@ -66,20 +70,18 @@
           <p class="price">$5.99<small><span>買い切り。</span><span>税は国によって別にかかります</span></small></p>
           <ul>
             <li>7日間の無料体験は、Okiload を初めて開いたときに始まります。アカウントもカードも要りません。</li>
-            <li>このページかメニューの「購入する…」から買えます。支払いは Polar が扱います。支払いのあと、Polar のカスタマーポータルでライセンスキーを確かめ、メニューの「ライセンスキーを入力…」に貼り付けてください。</li>
-            <li>別の Mac に移すときは、先に「このMacの認証を解除…」を選んでください。</li>
-            <li>キーを入れずに体験期間が終わると、Okiload は Mac を起こしておかなくなります。</li>
-            <li>アップデートは 1 日 1 回確かめ、自動でダウンロードします。メニューの「アップデートを確認…」はすぐに確かめ、インストールしてよいかを尋ねます。ダウンロード済みのアップデートが入るのは、アプリの終了時、Okiload が Mac を起こそうとしない状態が 10 分続き、Okiload のメニューやダイアログが開いていないとき、またはメニューから選んだときです。</li>
+            <li>このページかメニューの「購入する…」から買えます。支払いは Polar が扱います。</li>
+            <li>Polar のカスタマーポータルに表示されるライセンスキーを、メニューの「ライセンスキーを入力…」に貼り付けてください。</li>
             <li><a href="refund/">返金ポリシー</a></li>
           </ul>
         </div>
         <div id="requirements">
           <h2>動作環境</h2>
           <ul>
-            <li>macOS 14 Sonoma 以降。Apple シリコン・Intel の Mac。蓋のある MacBook のためのアプリです。</li>
-            <li>ヘルパーを一度だけシステム設定で許可する、管理者権限。</li>
+            <li>macOS 26 Tahoe 以降。Apple シリコン（M1 以降）の MacBook。</li>
+            <li>管理者権限（ヘルパーをシステム設定で許可するため）。</li>
             <li>お使いの環境で動くかは、7 日間の無料体験で確かめてください。</li>
-            <li>ライセンスキーの認証のためのインターネット接続。認証または前回確認できてから 1 日以上たつと、Okiload は Polar でキーを確かめ直すことがあります。オフラインでも、最後に確認できてから最長 30 日間はキーが有効です。</li>
+            <li>ライセンスキーの認証のためのインターネット接続。</li>
           </ul>
         </div>
       </section>

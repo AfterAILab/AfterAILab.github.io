@@ -81,11 +81,11 @@ p { margin: 0 0 1rem; }
 .showcase figcaption { justify-self: start; max-width: 40rem; margin-top: 1.25rem; color: #c9cddb; font-size: .875rem; }
 
 section { padding-bottom: 3.5rem; }
-.features dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; margin: 2rem 0 0; }
+.features dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2.5rem; margin: 2rem 0 0; }
 .features dl > div { padding: 1rem 0; border-top: 1px solid var(--rule); }
 dt { font-weight: 650; }
 dd { margin: .25rem 0 0; color: var(--muted); }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); counter-increment: step; }
 .steps li::before { content: counter(step); display: block; margin-bottom: .2rem; color: var(--accent); font: 1.6rem/1 var(--serif); }
 .steps strong { color: var(--ink); }
