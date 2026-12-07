@@ -107,9 +107,6 @@ dd { margin: .25rem 0 0; color: var(--muted); }
 .document code { overflow-wrap: anywhere; }
 footer { margin-top: 4rem; padding: 1.3rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
 footer nav { margin-bottom: .6rem; }
-@media (max-width: 56rem) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 39rem) {
   .wrap { width: calc(100% - 2rem); }
   .features dl, .steps, .split { grid-template-columns: 1fr; }
