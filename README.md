@@ -30,8 +30,8 @@ pnpm test:blog-text    # Blog 記事の本文から取るタイトルと説明�
 | `astro.config.mjs` | 旧 URL(`/ja/*`、`/vpp/demo/` など)からのリダイレクト |
 | `_admin/` | 印刷用など運用メモ。`.gitignore` で除外していて、手元にだけある(リポジトリにもサイトにも含まれない) |
 | `src/lib/podcast.ts` + `src/pages/weekly/podcast.xml.ts` | 音声付録のポッドキャスト「AfterAI Weekly」の番組情報と RSS(`/weekly/podcast.xml`)。カバー画像は `public/img/podcast/cover.jpg` |
-| `public/okiload/` | Mac アプリ Okiload の販売ページ(`/okiload/`、日本語は `/okiload/ja/`)、プライバシーポリシー、返金ポリシー。Kakiaji の `public/kakiaji/` と同じく Astro を通さない静的 HTML で、スタイルは `assets/site.css`。同じフォルダが Sparkle の `appcast.xml` と更新の zip を配信する(下の「Okiload のアップデートを公開する」) |
-| `scripts/` | 画像と音声の前処理。`weekly-images.sh`(Weekly 画像の縮小・WebP 生成)、`weekly-audio.sh`(音声付録を m4a に変換)、`og-images.sh`(/vpp/ /about/ と Blog の OG 画像を合成)、`blog-images.sh`(Blog の画像の縮小・メタデータ除去) |
+| `public/okiload/` | Mac アプリ Okiload の販売ページ(`/okiload/`、日本語は `/okiload/ja/`)、プライバシーポリシー、返金ポリシー。Kakiaji の `public/kakiaji/` と同じく Astro を通さない静的 HTML で、スタイルは `assets/site.css`(配色はアプリアイコンの夜空・かぶ・提灯から取る)。アイコンと OG 画像は `scripts/okiload-images.sh` で作る。同じフォルダが Sparkle の `appcast.xml` と更新の zip を配信する(下の「Okiload のアップデートを公開する」) |
+| `scripts/` | 画像と音声の前処理。`weekly-images.sh`(Weekly 画像の縮小・WebP 生成)、`weekly-audio.sh`(音声付録を m4a に変換)、`og-images.sh`(/vpp/ /about/ と Blog の OG 画像を合成)、`blog-images.sh`(Blog の画像の縮小・メタデータ除去)、`okiload-images.sh`(Okiload のアプリアイコンから、ページのアイコン・favicon・OG 画像を作る。引数は Okiload リポジトリの場所) |
 
 ## Blog に記事を書く
 

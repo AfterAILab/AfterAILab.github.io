@@ -1,15 +1,25 @@
 /* Okiload's own pages (/okiload/), made like Kakiaji's (/kakiaji/):
-   static HTML beside the Astro site, English with a Japanese copy under ja/. */
+   static HTML beside the Astro site, English with a Japanese copy under ja/.
+   Colours come from the app icon (okiload repo, design/app-icon/app.svg):
+   its night tile (behind the menu figure), a warmer paper and the lantern's
+   vermilion caps (step marks). Type stays as on the pages'
+   first version: system sans, Georgia and Hiragino Mincho headings. */
 :root {
   color-scheme: light dark;
-  --paper: #f6f6f2;
-  --ink: #1e2230;
-  --muted: #555a66;
-  --rule: #d6d7d0;
-  --accent: #34508c;
-  --button-ink: #ffffff;
-  --night: #1b2236;
-  --night-2: #2b3553;
+  /* The menu figure's night sky stays dark in both schemes, like the icon. */
+  --sky-top: #33476d;
+  --sky: #252a51;
+  --sky-deep: #14182e;
+  --sky-ink: #f6f2e8;
+  --sky-muted: #bcc3dd;
+  --vermilion: #c2451f;
+
+  --paper: #faf7f0;
+  --ink: #1b1f3a;
+  --muted: #565b70;
+  --rule: #e2dccd;
+  --accent: #3b4f8c;
+  --step: var(--vermilion);
   --menu: #f4f4f6f0;
   --menu-ink: #1e2230;
   --menu-muted: #8a8d96;
@@ -20,14 +30,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12151f;
-    --ink: #e7e8ee;
-    --muted: #a3a8b6;
-    --rule: #2c3242;
-    --accent: #9db5ee;
-    --button-ink: #12151f;
-    --night: #0b0e17;
-    --night-2: #1d2540;
+    --paper: #10132a;
+    --ink: #eceaf2;
+    --muted: #a7acc4;
+    --rule: #272c4a;
+    --accent: #aebcf2;
+    --step: #f2b866;
     --menu: #2a2d36f2;
     --menu-ink: #ecedf1;
     --menu-muted: #8d919c;
@@ -41,59 +49,75 @@ a { color: var(--accent); text-underline-offset: .2em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 code, kbd { font: .9em var(--mono); }
 .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.25rem; min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--rule); }
-.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); font-size: 1.1rem; font-weight: 650; text-decoration: none; }
-.brand .badge { padding: .1rem .4rem; border: 1px solid var(--rule); border-radius: .3rem; color: var(--muted); font-size: .7rem; font-weight: 600; line-height: 1.2; }
-.brand::before { content: ""; width: 1.05rem; height: 1.05rem; border-radius: 50%; box-shadow: inset -.32rem -.12rem 0 0 var(--accent); transform: rotate(-20deg); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-size: 1.1rem; font-weight: 650; text-decoration: none; }
+.brand img { width: 2.1rem; height: 2.1rem; }
+.brand .badge { padding: .15rem .4rem; border: 1px solid var(--rule); border-radius: .3rem; color: var(--muted); font: 600 .7rem/1.2 var(--sans); }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .site-nav { font-size: .875rem; }
-.site-nav a, footer a { color: var(--muted); }
-.hero { padding: clamp(3rem, 8vw, 7rem) 0 1.5rem; }
+.site-nav a { color: var(--muted); }
+.site-nav a:hover { color: var(--ink); }
+
 h1, h2 { margin: 0 0 1rem; font: 400 2.4rem/1.08 var(--serif); letter-spacing: -.025em; }
-h1 { font-size: clamp(2.7rem, 7.5vw, 6rem); }
+h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
 h2 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
 h3 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 650; }
 :lang(ja) :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
-:lang(ja) h1 { font-size: clamp(1.75rem, 8.5vw, 4.5rem); }
+:lang(ja) h1 { font-size: clamp(1.75rem, 7.5vw, 4.2rem); }
 :lang(ja) :is(h1, h2, .hero p, .price small) > span { display: inline-block; }
 p { margin: 0 0 1rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 3rem; padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem); }
+.hero h1 { grid-column: 1; grid-row: 1; align-self: end; text-wrap: balance; }
+.hero .copy { grid-column: 1; grid-row: 2; }
+.hero .icon { grid-column: 2; grid-row: 1 / span 2; width: clamp(11rem, 26vw, 20rem); height: auto; filter: drop-shadow(0 1rem 1.6rem #1b1f3a40); }
 .hero p { max-width: 40ch; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); }
 :lang(ja) .hero p { max-width: 32em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .45rem; }
-.button { display: inline-block; padding: .7rem 1.15rem; border-radius: .3rem; background: var(--ink); color: var(--button-ink); text-decoration: none; font-weight: 600; }
+.button { display: inline-block; padding: .7rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 650; }
 .button:hover { background: var(--accent); }
-.button.secondary { background: none; color: var(--ink); outline: 1px solid var(--rule); outline-offset: -1px; }
-.button.secondary:hover { outline-color: var(--accent); color: var(--accent); }
-.button:focus-visible, .button.secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.button.secondary { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.button.secondary:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+.button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .compatibility { display: block; margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 
-/* The app's own menu, drawn in HTML with its real items. */
-.showcase { display: grid; justify-items: end; margin: 1.75rem 0 5rem; padding: 0 clamp(.75rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.5rem); border-radius: .65rem; background: linear-gradient(160deg, var(--night-2), var(--night) 70%); overflow: hidden; }
-.menubar { display: flex; justify-content: flex-end; gap: 1.1rem; width: calc(100% + 2 * clamp(.75rem, 6vw, 4rem)); margin-inline: calc(-1 * clamp(.75rem, 6vw, 4rem)); padding: .3rem clamp(.75rem, 6vw, 4rem); background: #ffffff1f; color: #f1f2f6; font-size: .8rem; }
-.menubar .on { padding: 0 .35rem; border-radius: .25rem; background: #ffffff33; }
-.menu { width: min(100%, 25rem); margin: .3rem 0 0; padding: .3rem; border-radius: .55rem; background: var(--menu); color: var(--menu-ink); box-shadow: 0 14px 30px #0006, 0 0 0 1px #0003; font-size: .84rem; line-height: 1.35; list-style: none; }
+/* The app's own menu, drawn in HTML with its real items, under the real
+   menu bar icon (design/menu-bar/menu-awake.svg), on the icon's night sky. */
+.showcase {
+  --pad: clamp(.75rem, 4vw, 3rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem;
+  margin: clamp(1rem, 3vw, 2rem) 0 0; padding: 0 var(--pad) var(--pad); border-radius: .65rem; overflow: hidden; color: var(--sky-ink);
+  background: radial-gradient(circle at 78% 60%, #d0795340, transparent 28rem), linear-gradient(180deg, var(--sky-top), var(--sky) 45%, var(--sky-deep));
+}
+.menubar { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 1.1rem; margin-inline: calc(-1 * var(--pad)); padding: .25rem var(--pad); background: #ffffff1c; font-size: .8rem; }
+.menubar .on { display: inline-flex; padding: .1rem .35rem; border-radius: .25rem; background: #ffffff33; }
+.menubar svg { width: 1.15rem; height: 1.15rem; }
+.menu { grid-column: 2; width: min(100%, 25rem); margin: .3rem 0 0; padding: .3rem; border-radius: .55rem; background: var(--menu); color: var(--menu-ink); box-shadow: 0 14px 30px #0006, 0 0 0 1px #0003; font-size: .84rem; line-height: 1.35; list-style: none; }
 .menu li { padding: .22rem .55rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu .dim { color: var(--menu-muted); }
 .menu .check::before { content: "✓"; display: inline-block; width: 1.1em; margin-left: -1.1em; }
 .menu .indent { padding-left: 1.65rem; }
 .menu .sub::after { content: "›"; float: right; color: var(--menu-muted); }
 .menu .rule { height: 0; margin: .25rem .55rem; padding: 0; border-top: 1px solid var(--menu-rule); }
-.showcase figcaption { justify-self: start; max-width: 40rem; margin-top: 1.25rem; color: #c9cddb; font-size: .875rem; }
+.showcase figcaption { grid-column: 1; grid-row: 2; align-self: end; max-width: 30rem; margin: 1.5rem 0 0; color: var(--sky-muted); font-size: .875rem; }
+.glyph { width: 1.2em; height: 1.2em; margin-inline: .15em; vertical-align: -.25em; color: var(--sky-ink); }
 
-section { padding-bottom: 3.5rem; }
+main > section:not(.hero) { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
 .features dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2.5rem; margin: 2rem 0 0; }
 .features dl > div { padding: 1rem 0; border-top: 1px solid var(--rule); }
 dt { font-weight: 650; }
+dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .55rem; border-radius: 50%; background: var(--step); vertical-align: .1em; }
 dd { margin: .25rem 0 0; color: var(--muted); }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); counter-increment: step; }
-.steps li::before { content: counter(step); display: block; margin-bottom: .2rem; color: var(--accent); font: 1.6rem/1 var(--serif); }
+.steps li::before { content: counter(step); display: block; margin-bottom: .3rem; color: var(--step); font: 1.7rem/1 var(--serif); }
 .steps strong { color: var(--ink); }
 .steps + .note { margin-top: 1.75rem; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
 .split ul { margin: 0; padding-inline-start: 1.2rem; color: var(--muted); }
 .split li { margin-bottom: .45rem; }
-.price { margin: 0 0 .5rem; font: 400 clamp(2.4rem, 5vw, 3.4rem)/1 var(--serif); }
+.price { margin: 0 0 .75rem; font: 400 clamp(2.4rem, 5vw, 3.4rem)/1 var(--serif); }
 .price small { margin-left: .5rem; color: var(--muted); font: 1rem var(--sans); }
 .note { color: var(--muted); font-size: .9rem; }
 
@@ -105,13 +129,20 @@ dd { margin: .25rem 0 0; color: var(--muted); }
 .document :is(ul, ol) { padding-inline-start: 1.4rem; }
 .document li { margin-bottom: .4rem; }
 .document code { overflow-wrap: anywhere; }
-footer { margin-top: 4rem; padding: 1.3rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+footer { margin-top: 4.5rem; padding: 1.3rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+footer a { color: var(--muted); }
 footer nav { margin-bottom: .6rem; }
 @media (max-width: 39rem) {
   .wrap { width: calc(100% - 2rem); }
+  .hero { grid-template-columns: 1fr; }
+  .hero .icon { grid-column: 1; grid-row: 1; width: 8rem; }
+  .hero h1 { grid-row: 2; }
+  .hero .copy { grid-row: 3; }
+  .showcase { grid-template-columns: 1fr; }
+  .menu { grid-column: 1; justify-self: end; }
+  .showcase figcaption { grid-row: 3; }
   .features dl, .steps, .split { grid-template-columns: 1fr; }
   .steps { gap: 1rem; }
-  .showcase { margin-bottom: 3rem; }
   .menu li { white-space: normal; }
   header { min-height: 4rem; }
 }
