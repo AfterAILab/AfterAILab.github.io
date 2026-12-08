@@ -3,6 +3,19 @@
     <channel>
         <title>Okiload</title>
         <item>
+            <title>1.1.1</title>
+            <pubDate>Tue, 08 Dec 2026 21:18:26 +0900</pubDate>
+            <sparkle:version>111</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://afterai.dev/okiload/Okiload-1.1.1-111.zip" length="2751500" type="application/octet-stream" sparkle:edSignature="oSYBuabMTZOlepuYTmF5p+Xw4Q9Ncn298+fZ25EvTcbDlg/fJmwJNEnrsKIcVjoYhbeuNdTf1b+P+3gOW08RCQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://afterai.dev/okiload/Okiload111-110.delta" sparkle:deltaFrom="110" length="152394" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="172mEtTwnDFDrZ+xHFYI581zCJm9sfzdk55cS/5PR403QpQsezRM9wlbKPoQcHZQ72aZ26AtLYJ1Ehgi7t/+BA=="/>
+                <enclosure url="https://afterai.dev/okiload/Okiload111-100.delta" sparkle:deltaFrom="100" length="1300614" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="nah7GCukFtzxSOimnfsfY5YsjOb+op13o/2UQs9EDsLlYE/ObhDlSi96U6Z9w0wNYK0/CtWJ6SekWCiurKN5AQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.1</title>
             <pubDate>Tue, 08 Dec 2026 16:17:56 +0900</pubDate>
             <sparkle:version>110</sparkle:version>
