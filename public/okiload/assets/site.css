@@ -1,7 +1,8 @@
 /* Okiload's own pages (/okiload/), made like Kakiaji's (/kakiaji/):
    static HTML beside the Astro site, English with a Japanese copy under ja/.
    Colours come from the app icon (okiload repo, design/app-icon/app.svg):
-   its night tile, the turnip's cream, the lantern's washi and vermilion caps. */
+   its night tile, the turnip's cream, the lantern's washi and vermilion caps.
+   Headings keep the pages' first serif faces (Georgia, Hiragino Mincho). */
 :root {
   color-scheme: light dark;
   /* The night band at the top stays dark in both schemes, like the icon. */
@@ -25,9 +26,7 @@
   --menu-ink: #1e2230;
   --menu-muted: #8a8d96;
   --menu-rule: #d9dae0;
-  /* SF Pro Rounded in Safari; other browsers have no ui-rounded and get the
-     system font, which keeps the weight (Hiragino Maru Gothic has only W4). */
-  --display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -73,7 +72,7 @@ code, kbd { font: .9em var(--mono); }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.25rem; min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--sky-rule); }
 .night-head.slim { background: linear-gradient(180deg, var(--sky-top), var(--sky)); }
 .slim header { border-bottom: 0; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--sky-ink); font: 700 1.15rem/1 var(--display); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--sky-ink); font-size: 1.1rem; font-weight: 650; text-decoration: none; }
 .brand img { width: 2.1rem; height: 2.1rem; }
 .brand .badge { padding: .15rem .4rem; border: 1px solid var(--sky-rule); border-radius: .3rem; color: var(--sky-muted); font: 600 .7rem/1.2 var(--sans); }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; }
@@ -81,14 +80,11 @@ nav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .site-nav a { color: var(--sky-muted); }
 .site-nav a:hover { color: var(--sky-ink); }
 
-h1, h2 { margin: 0 0 1rem; font: 700 2.4rem/1.1 var(--display); letter-spacing: -.02em; }
+h1, h2 { margin: 0 0 1rem; font: 400 2.4rem/1.08 var(--serif); letter-spacing: -.025em; }
 h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
-h2 { font-size: clamp(1.8rem, 4.2vw, 2.8rem); }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
 h3 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 650; }
-/* Japanese headings in Hiragino Maru Gothic, named first: WebKit's ui-rounded
-   would draw kana and kanji in Hiragino Kaku Gothic. It has one weight, so
-   keep it unsynthesised. */
-:lang(ja) :is(h1, h2) { font-family: "Hiragino Maru Gothic ProN", var(--display); font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+:lang(ja) :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
 :lang(ja) h1 { font-size: clamp(1.75rem, 7.5vw, 4.2rem); }
 :lang(ja) :is(h1, h2, .hero p, .price small) > span { display: inline-block; }
 p { margin: 0 0 1rem; }
@@ -131,18 +127,18 @@ dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; 
 dd { margin: .25rem 0 0; color: var(--muted); }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); counter-increment: step; }
-.steps li::before { content: counter(step); display: block; margin-bottom: .3rem; color: var(--step); font: 700 1.7rem/1 var(--display); }
+.steps li::before { content: counter(step); display: block; margin-bottom: .3rem; color: var(--step); font: 1.7rem/1 var(--serif); }
 .steps strong { color: var(--ink); }
 .steps + .note { margin-top: 1.75rem; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
 .split ul { margin: 0; padding-inline-start: 1.2rem; color: var(--muted); }
 .split li { margin-bottom: .45rem; }
-.price { margin: 0 0 .75rem; font: 700 clamp(2.4rem, 5vw, 3.4rem)/1 var(--display); }
+.price { margin: 0 0 .75rem; font: 400 clamp(2.4rem, 5vw, 3.4rem)/1 var(--serif); }
 .price small { margin-left: .5rem; color: var(--muted); font: 1rem var(--sans); }
 .note { color: var(--muted); font-size: .9rem; }
 
 .document { max-width: 45rem; padding-top: clamp(2.5rem, 7vw, 5rem); }
-.document h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); }
+.document h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
 .document:lang(ja) h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .document h2 { margin: 2rem 0 .8rem; font-size: 1.5rem; }
 .document .updated { color: var(--muted); font-size: .9rem; }
