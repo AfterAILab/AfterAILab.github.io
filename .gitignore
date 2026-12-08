@@ -1,36 +1,3 @@
-# Jekyll and GitHub Pages
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
-
-# Note: _admin/ directory is tracked in git but excluded from Jekyll build via _config.yml
-
-# Ruby
-*.gem
-*.rbc
-/.config
-/coverage/
-/InstalledFiles
-/pkg/
-/spec/reports/
-/spec/examples.txt
-/test/tmp/
-/test/version_tmp/
-/tmp/
-.rspec
-capybara-*.html
-.yardoc
-/_yardoc/
-/doc/
-/rdoc/
-/.bundle/
-/vendor/bundle
-/lib/bundler/man/
-Gemfile.lock
-
 # Environment variables
 .env
 .env.local
@@ -56,7 +23,7 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 
-# Node.js (if you add any Node tools later)
+# Node.js
 node_modules/
 npm-debug.log*
 yarn-debug.log*
@@ -84,14 +51,7 @@ logs/
 # …except Okiload's update archives, which Sparkle downloads from /okiload/
 !public/okiload/*.zip
 
-# Local development
-.ruby-version
-.rbenv-version
-
-# Jekyll serve
-.jekyll-livereload
-
-# Admin files
+# Local operations notes and print files: kept only on this machine, never committed
 _admin
 
 # Astro

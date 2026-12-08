@@ -20,7 +20,7 @@ pnpm test:blog-text    # Blog 記事の本文から取るタイトルと説明�
 | パス | 内容 |
 |---|---|
 | `src/pages/index.astro` | トップ(アプリ 3 枚、Weekly 最新号、お問い合わせ) |
-| `src/pages/apps.astro` + `src/data/apps.ts` | アプリ一覧。アプリの説明文・URL・アイコンは `apps.ts` を編集 |
+| `src/data/apps.ts` + `src/components/AppCard.astro` | トップのアプリ一覧(`/#apps`。旧 `/apps/` はここへリダイレクト)。アプリの説明文・URL・アイコンは `apps.ts` を編集。各アプリのページは `src/pages/apps/` |
 | `src/pages/vpp.astro` | AfterAI VPP の紹介と実機 PoC 結果(`#poc`)。プレイヤーは `public/vpp-demo/` |
 | `src/pages/blog/` + `src/content/blog/` + `src/lib/blog.ts` | Blog(トップメニュー)。記事を新しい順に並べた一覧と、記事ページ(← → で前後の記事へ)、RSS(`/blog/rss.xml`、本文全文入り)。タイトルと説明文は `src/lib/blog-text.ts`、本文の HTML・画像・OG 画像は `src/lib/blog-post.ts` |
 | `src/lib/blog-markdown/` + `src/styles/article.css` | Blog 記事の Markdown → HTML 変換と本文のスタイル。執筆アプリ Kakiaji のプレビューも同じ変換を使う(見た目は Kakiaji のエディタのもの。下の「Kakiaji との共有」) |
@@ -28,10 +28,10 @@ pnpm test:blog-text    # Blog 記事の本文から取るタイトルと説明�
 | `src/pages/about.astro` / `src/pages/works/` | 会社概要、これまでの活動(Flaps、Maker Faire、遊戯王ライフカウンター) |
 | `src/layouts/Base.astro` / `src/styles/global.css` | 共通レイアウト、ライト/ダークのデザイントークン |
 | `astro.config.mjs` | 旧 URL(`/ja/*`、`/vpp/demo/` など)からのリダイレクト |
-| `_admin/` | 印刷用など運用メモ(サイトには含まれない) |
+| `_admin/` | 印刷用など運用メモ。`.gitignore` で除外していて、手元にだけある(リポジトリにもサイトにも含まれない) |
 | `src/lib/podcast.ts` + `src/pages/weekly/podcast.xml.ts` | 音声付録のポッドキャスト「AfterAI Weekly」の番組情報と RSS(`/weekly/podcast.xml`)。カバー画像は `public/img/podcast/cover.jpg` |
 | `public/okiload/` | Mac アプリ Okiload の販売ページ(`/okiload/`、日本語は `/okiload/ja/`)、プライバシーポリシー、返金ポリシー。Kakiaji の `public/kakiaji/` と同じく Astro を通さない静的 HTML で、スタイルは `assets/site.css`。同じフォルダが Sparkle の `appcast.xml` と更新の zip を配信する(下の「Okiload のアップデートを公開する」) |
-| `scripts/` | 画像と音声の前処理。`weekly-images.sh`(Weekly 画像の縮小・WebP 生成)、`weekly-audio.sh`(音声付録を m4a に変換)、`og-images.sh`(/apps/ /vpp/ /about/ と Blog の OG 画像を合成)、`blog-images.sh`(Blog の画像の縮小・メタデータ除去) |
+| `scripts/` | 画像と音声の前処理。`weekly-images.sh`(Weekly 画像の縮小・WebP 生成)、`weekly-audio.sh`(音声付録を m4a に変換)、`og-images.sh`(/vpp/ /about/ と Blog の OG 画像を合成)、`blog-images.sh`(Blog の画像の縮小・メタデータ除去) |
 
 ## Blog に記事を書く
 
