@@ -3,6 +3,18 @@
     <channel>
         <title>Okiload</title>
         <item>
+            <title>1.1</title>
+            <pubDate>Tue, 08 Dec 2026 16:17:56 +0900</pubDate>
+            <sparkle:version>110</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://afterai.dev/okiload/Okiload-1.1-110.zip" length="2669993" type="application/octet-stream" sparkle:edSignature="fm1kA2zXuNqXtx3CgQ4wgOULsa5A1StgiU0+OoOVeit9kuiRT2WirvNy9BcRfLUxRw4RClW4pOQeZ5YpY3tBAg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://afterai.dev/okiload/Okiload110-100.delta" sparkle:deltaFrom="100" length="1228490" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Wn7UBfrgSXXVvHqU3aCPVGfUdJSO6wfDFFY7aI8pGYm7F8vdfEZEzcDxEPmbGsVnXlXNJQfuPogGkVEmt3SFAQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0</title>
             <pubDate>Sun, 06 Dec 2026 23:03:00 +0900</pubDate>
             <sparkle:version>100</sparkle:version>
