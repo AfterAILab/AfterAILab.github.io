@@ -1,19 +1,17 @@
 /* Okiload's own pages (/okiload/), made like Kakiaji's (/kakiaji/):
    static HTML beside the Astro site, English with a Japanese copy under ja/.
    Colours come from the app icon (okiload repo, design/app-icon/app.svg):
-   its night tile, the turnip's cream, the lantern's washi and vermilion caps.
-   Headings keep the pages' first serif faces (Georgia, Hiragino Mincho). */
+   its night tile (behind the menu figure), a warmer paper and the lantern's
+   vermilion caps (step marks). Type stays as on the pages'
+   first version: system sans, Georgia and Hiragino Mincho headings. */
 :root {
   color-scheme: light dark;
-  /* The night band at the top stays dark in both schemes, like the icon. */
+  /* The menu figure's night sky stays dark in both schemes, like the icon. */
   --sky-top: #33476d;
   --sky: #252a51;
   --sky-deep: #14182e;
   --sky-ink: #f6f2e8;
   --sky-muted: #bcc3dd;
-  --sky-rule: #ffffff26;
-  --washi: #ffeccb;
-  --glow: #d07953;
   --vermilion: #c2451f;
 
   --paper: #faf7f0;
@@ -52,33 +50,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 code, kbd { font: .9em var(--mono); }
 .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
 
-/* The night bands: the header on every page, then (on the sales pages) the
-   hero and the menu figure, on the icon's sky. The hero's gradient starts at
-   the header's colour, so the two read as one band. */
-.night-head, .night { --accent: var(--washi); color: var(--sky-ink); }
-.night-head { background: var(--sky-top); }
-.night {
-  background:
-    radial-gradient(circle at 78% 42%, #d0795340, transparent 32rem),
-    radial-gradient(1.5px 1.5px at 12% 18%, #ffffffb0 50%, transparent),
-    radial-gradient(1px 1px at 31% 9%, #ffffff90 50%, transparent),
-    radial-gradient(1.5px 1.5px at 47% 27%, #ffffff70 50%, transparent),
-    radial-gradient(1px 1px at 63% 12%, #ffffffa0 50%, transparent),
-    radial-gradient(1.5px 1.5px at 91% 8%, #ffffff80 50%, transparent),
-    radial-gradient(1px 1px at 86% 31%, #ffffff60 50%, transparent),
-    linear-gradient(180deg, var(--sky-top), var(--sky) 45%, var(--sky-deep));
-}
-
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.25rem; min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--sky-rule); }
-.night-head.slim { background: linear-gradient(180deg, var(--sky-top), var(--sky)); }
-.slim header { border-bottom: 0; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--sky-ink); font-size: 1.1rem; font-weight: 650; text-decoration: none; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.25rem; min-height: 5rem; padding-block: .75rem; border-bottom: 1px solid var(--rule); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-size: 1.1rem; font-weight: 650; text-decoration: none; }
 .brand img { width: 2.1rem; height: 2.1rem; }
-.brand .badge { padding: .15rem .4rem; border: 1px solid var(--sky-rule); border-radius: .3rem; color: var(--sky-muted); font: 600 .7rem/1.2 var(--sans); }
+.brand .badge { padding: .15rem .4rem; border: 1px solid var(--rule); border-radius: .3rem; color: var(--muted); font: 600 .7rem/1.2 var(--sans); }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .site-nav { font-size: .875rem; }
-.site-nav a { color: var(--sky-muted); }
-.site-nav a:hover { color: var(--sky-ink); }
+.site-nav a { color: var(--muted); }
+.site-nav a:hover { color: var(--ink); }
 
 h1, h2 { margin: 0 0 1rem; font: 400 2.4rem/1.08 var(--serif); letter-spacing: -.025em; }
 h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
@@ -92,21 +71,26 @@ p { margin: 0 0 1rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 3rem; padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem); }
 .hero h1 { grid-column: 1; grid-row: 1; align-self: end; text-wrap: balance; }
 .hero .copy { grid-column: 1; grid-row: 2; }
-.hero .icon { grid-column: 2; grid-row: 1 / span 2; width: clamp(11rem, 26vw, 20rem); height: auto; filter: drop-shadow(0 1.2rem 2.2rem #05071680); }
-.hero p { max-width: 40ch; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--sky-muted); }
+.hero .icon { grid-column: 2; grid-row: 1 / span 2; width: clamp(11rem, 26vw, 20rem); height: auto; filter: drop-shadow(0 1rem 1.6rem #1b1f3a40); }
+.hero p { max-width: 40ch; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); }
 :lang(ja) .hero p { max-width: 32em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .45rem; }
-.button { display: inline-block; padding: .7rem 1.2rem; border-radius: 999px; background: var(--washi); color: var(--sky-deep); text-decoration: none; font-weight: 650; box-shadow: 0 0 1.6rem #ffb45a40; }
-.button:hover { background: #fff6e4; box-shadow: 0 0 2.2rem #ffb45a70; }
-.button.secondary { background: none; color: var(--sky-ink); box-shadow: inset 0 0 0 1px #ffffff55; }
-.button.secondary:hover { box-shadow: inset 0 0 0 1px var(--washi); color: var(--washi); }
-.button:focus-visible { outline: 2px solid var(--washi); outline-offset: 3px; }
-.compatibility { display: block; margin-top: 1rem; color: var(--sky-muted); font-size: .875rem; }
+.button { display: inline-block; padding: .7rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 650; }
+.button:hover { background: var(--accent); }
+.button.secondary { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.button.secondary:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+.button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.compatibility { display: block; margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 
 /* The app's own menu, drawn in HTML with its real items, under the real
-   menu bar icon (design/menu-bar/menu-awake.svg). */
-.showcase { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; margin: 0; padding: 0 0 clamp(2.5rem, 6vw, 4.5rem); }
-.menubar { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 1.1rem; width: 100%; padding: .25rem .75rem; border-radius: .45rem; background: #ffffff1c; color: var(--sky-ink); font-size: .8rem; }
+   menu bar icon (design/menu-bar/menu-awake.svg), on the icon's night sky. */
+.showcase {
+  --pad: clamp(.75rem, 4vw, 3rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem;
+  margin: clamp(1rem, 3vw, 2rem) 0 0; padding: 0 var(--pad) var(--pad); border-radius: .65rem; overflow: hidden; color: var(--sky-ink);
+  background: radial-gradient(circle at 78% 60%, #d0795340, transparent 28rem), linear-gradient(180deg, var(--sky-top), var(--sky) 45%, var(--sky-deep));
+}
+.menubar { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 1.1rem; margin-inline: calc(-1 * var(--pad)); padding: .25rem var(--pad); background: #ffffff1c; font-size: .8rem; }
 .menubar .on { display: inline-flex; padding: .1rem .35rem; border-radius: .25rem; background: #ffffff33; }
 .menubar svg { width: 1.15rem; height: 1.15rem; }
 .menu { grid-column: 2; width: min(100%, 25rem); margin: .3rem 0 0; padding: .3rem; border-radius: .55rem; background: var(--menu); color: var(--menu-ink); box-shadow: 0 14px 30px #0006, 0 0 0 1px #0003; font-size: .84rem; line-height: 1.35; list-style: none; }
@@ -119,7 +103,7 @@ p { margin: 0 0 1rem; }
 .showcase figcaption { grid-column: 1; grid-row: 2; align-self: end; max-width: 30rem; margin: 1.5rem 0 0; color: var(--sky-muted); font-size: .875rem; }
 .glyph { width: 1.2em; height: 1.2em; margin-inline: .15em; vertical-align: -.25em; color: var(--sky-ink); }
 
-.content > section { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
+main > section:not(.hero) { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
 .features dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2.5rem; margin: 2rem 0 0; }
 .features dl > div { padding: 1rem 0; border-top: 1px solid var(--rule); }
 dt { font-weight: 650; }
