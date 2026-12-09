@@ -3,6 +3,20 @@
     <channel>
         <title>Okiload</title>
         <item>
+            <title>1.1.2</title>
+            <pubDate>Wed, 09 Dec 2026 14:28:00 +0900</pubDate>
+            <sparkle:version>112</sparkle:version>
+            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://afterai.dev/okiload/Okiload-1.1.2-112.zip" length="2764740" type="application/octet-stream" sparkle:edSignature="aTbL7Zli/Fa7ilME6v+mA8bcyfZH5bovxsdY06Zx1IasKMDC148gyYOtbrTgGSKc91f8yjFzLdsjB+lIR44XBg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://afterai.dev/okiload/Okiload112-111.delta" sparkle:deltaFrom="111" length="77234" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ts5ZwI745O8wNrizrSeB3DYVtAyvfexpZ9yhZZz9B0xudE+sRgaEduGROkn0T+KUFBrxTFEWJN5GDj1rgOR5Dw=="/>
+                <enclosure url="https://afterai.dev/okiload/Okiload112-110.delta" sparkle:deltaFrom="110" length="169394" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Y946aq8rXvfpzXirH5BmfDa3dvg8LXkqaRkS37sEYfc6eQvFPIB1shTwRbHaU5h7SN3Vef6lOWaI3F2NI6M5DQ=="/>
+                <enclosure url="https://afterai.dev/okiload/Okiload112-100.delta" sparkle:deltaFrom="100" length="1315310" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ZpDTRs+uWRwo4/kqHs4/JVfIZBh93aM3YSidyIWO2rhP76bC8rZxYpoUslNVoOjIFgXs0ulaBdkD2uVJVQheAg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.1.1</title>
             <pubDate>Tue, 08 Dec 2026 21:18:26 +0900</pubDate>
             <sparkle:version>111</sparkle:version>
